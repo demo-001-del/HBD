@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Birthday Surprise 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- BACKGROUND DECORATION -->
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div class="background-glow glow-three"></div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="birthday-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    ♫ Play Music
+  </button>
+
+  <!-- LANDING PAGE -->
+  <section id="landing" class="page active">
+    <div class="glass container landing-box">
+
+      <div class="landing-icon">🐧🎁</div>
+
+      <div class="small-tag">A LITTLE SURPRISE FOR YOU</div>
+
+      <h1>Someone has a gift for you...</h1>
+
+      <p class="subtitle">
+        A special day deserves a special surprise.
+        Are you ready? 💗
+      </p>
+
+      <button class="primary" onclick="startSurprise()">
+        Accept Your Gift 💗
+      </button>
+
+      <button class="secondary" onclick="show('no')">
+        Maybe Later
+      </button>
+
+      <div class="decoration">♡ ✨ ♡</div>
+    </div>
+  </section>
+
+  <!-- NO PAGE -->
+  <section id="no" class="page">
+    <div class="glass container">
+      <div class="landing-icon">🥺🐧</div>
+      <h1>Oh no! Really?</h1>
+      <p class="subtitle">
+        This little penguin is waiting for you.
+        Give it another chance! 💗
+      </p>
+      <button class="primary" onclick="show('landing')">
+        Okay, Let's Go 💕
+      </button>
+    </div>
+  </section>
+
+  <!-- PENGUIN HUB -->
+  <section id="hub" class="page">
+    <div class="container hub-container">
+
+      <div class="small-tag">THREE LITTLE SURPRISES</div>
+
+      <h1>Choose Your Penguin 🐧</h1>
+
+      <p class="subtitle">
+        Each penguin has something special for you.
+      </p>
+
+      <div class="penguin-list">
+
+        <!-- PENGUIN 1 -->
+        <div class="glass penguin-card" onclick="show('birthday')">
+
+          <span class="number">01</span>
+
+          <div class="penguin">
+            <div class="body-p"></div>
+            <div class="belly"></div>
+            <div class="face">
+              <i class="eye"></i>
+              <i class="eye"></i>
+            </div>
+            <div class="beak"></div>
+            <div class="wing left"></div>
+            <div class="wing right"></div>
+            <div class="foot one"></div>
+            <div class="foot two"></div>
+            <div class="gift"></div>
+          </div>
+
+          <h3>Birthday Wishes</h3>
+          <p>A little birthday magic 🎂</p>
+          <span class="card-link">Open Surprise →</span>
+        </div>
+
+        <!-- PENGUIN 2 -->
+        <div class="glass penguin-card" onclick="show('memories')">
+
+          <span class="number">02</span>
+
+          <div class="penguin">
+            <div class="body-p"></div>
+            <div class="belly"></div>
+            <div class="face">
+              <i class="eye"></i>
+              <i class="eye"></i>
+            </div>
+            <div class="beak"></div>
+            <div class="wing left"></div>
+            <div class="wing right"></div>
+            <div class="foot one"></div>
+            <div class="foot two"></div>
+            <div class="gift blue-gift"></div>
+          </div>
+
+          <h3>Little Memories</h3>
+          <p>Moments worth remembering 📸</p>
+          <span class="card-link">Open Memories →</span>
+        </div>
+
+        <!-- PENGUIN 3 -->
+        <div class="glass penguin-card" onclick="show('hug')">
+
+          <span class="number">03</span>
+
+          <div class="penguin">
+            <div class="body-p"></div>
+            <div class="belly"></div>
+            <div class="face">
+              <i class="eye"></i>
+              <i class="eye"></i>
+            </div>
+            <div class="beak"></div>
+            <div class="wing left"></div>
+            <div class="wing right"></div>
+            <div class="foot one"></div>
+            <div class="foot two"></div>
+            <div class="gift purple-gift"></div>
+          </div>
+
+          <h3>Teddy Hug</h3>
+          <p>A warm hug just for you 🧸</p>
+          <span class="card-link">Get Your Hug →</span>
+        </div>
+
+      </div>
+
+      <button class="secondary back-btn" onclick="show('landing')">
+        ← Back
+      </button>
+
+    </div>
+  </section>
+
+  <!-- BIRTHDAY PAGE -->
+  <section id="birthday" class="page">
+    <div class="glass container">
+
+      <div class="small-tag">TODAY IS ALL ABOUT YOU</div>
+
+      <h1>Happy Birthday! 🎉</h1>
+
+      <div class="birthday-penguin">🐧</div>
+
+      <p class="subtitle">
+        May your life be filled with happiness,
+        love, laughter and beautiful memories.
+      </p>
+
+      <div class="cake" id="cake">🎂</div>
+
+      <h2 class="message">
+        Make a wish! ✨
+      </h2>
+
+      <button class="primary" onclick="crushCake()">
+        Cut Your Birthday Cake 🎂
+      </button>
+
+      <button class="secondary" onclick="show('hub')">
+        ← Back to Penguins
+      </button>
+
+    </div>
+  </section>
+
+  <!-- BIRTHDAY LETTER -->
+  <section id="letter" class="page">
+    <div class="glass container">
+
+      <div class="small-tag">A MESSAGE FROM THE HEART</div>
+
+      <h1>A Little Birthday Letter 💌</h1>
+
+      <div class="notebook">
+
+        <div class="letter-heart">💗</div>
+
+        <div class="letter-upload">
+          <img id="letterPhoto" src="images/letter.jpg" alt="Birthday photo">
+        </div>
+
+        <p>Dear you,</p>
+
+        <p>
+          Happy Birthday! 💗
+          Today is a special day because someone
+          as wonderful as you came into this world.
+        </p>
+
+        <p>
+          I hope your life is always filled with
+          happiness, love, beautiful memories,
+          endless smiles and dreams coming true.
+        </p>
+
+        <p>
+          Never stop smiling and never forget
+          how special you are.
+        </p>
+
+        <p>
+          With lots of love,
+          <br>
+          Someone who wishes you the best ♡
+        </p>
+
+      </div>
+
+      <button class="primary" onclick="show('hub')">
+        Back to Penguins 💗
+      </button>
+
+    </div>
+  </section>
+
+  <!-- MEMORIES PAGE -->
+  <section id="memories" class="page">
+    <div class="glass container">
+
+      <div class="small-tag">OUR BEAUTIFUL MOMENTS</div>
+
+      <h1>Little Memories 📸</h1>
+
+      <p class="subtitle">
+        Every picture tells a beautiful story ♡
+      </p>
+
+      <div class="notebook">
+        <div class="photos">
+          <div class="photo-card">
+            <img src="images/image1.jpg" alt="Memory 1">
+            <span>Beautiful ♡</span>
+          </div>
+
+          <div class="photo-card">
+            <img src="images/image2.jpg" alt="Memory 2">
+            <span>My Favourite ♡</span>
+          </div>
+
+          <div class="photo-card">
+            <img src="images/image3.jpg" alt="Memory 3">
+            <span>Sweet Moments ♡</span>
+          </div>
+
+          <div class="photo-card">
+            <img src="images/image4.jpg" alt="Memory 4">
+            <span>My Happiness ♡</span>
+          </div>
+
+          <div class="photo-card">
+            <img src="images/image5.jpg" alt="Memory 5">
+            <span>Forever ♡</span>
+          </div>
+
+          <div class="photo-card">
+            <img src="images/image6.jpg" alt="Memory 6">
+            <span>Special Memories ♡</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <p class="memory-ending">
+        You make every moment beautiful. ♡
+      </p>
+
+    </div>
+
+    <button class="primary" onclick="show('hub')">
+      Back to Penguins 💗
+    </button>
+
+    </div>
+  </section>
+
+  <!-- TEDDY HUG PAGE -->
+  <section id="hug" class="page">
+    <div class="glass container">
+
+      <div class="small-tag">A LITTLE LOVE FOR YOU</div>
+
+      <h1>A Warm Hug For You 🧸</h1>
+
+      <p class="subtitle">
+        Even if I can't be there,
+        here's a little virtual hug!
+      </p>
+
+      <div class="teddy-stage">
+        <div class="teddy">🧸</div>
+        <div class="teddy">🧸</div>
+      </div>
+
+      <h2 class="message" id="hugMessage">
+        Sending you lots of love! 💗
+      </h2>
+
+      <button class="primary" onclick="sendHug()">
+        Send Another Hug 🫂
+      </button>
+
+      <button class="secondary" onclick="show('hub')">
+        Back to Penguins
+      </button>
+
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+
+</body>
+
+</html>
