@@ -916,3 +916,107 @@ input[type=file] {
 #memories > .container {
   padding-bottom: 90px;
 }
+/* BIRTHDAY COUNTDOWN */
+.countdown-box {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 22px 15px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid white;
+  box-shadow: 0 8px 25px rgba(217,87,135,0.12);
+}
+
+.countdown-box h2 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: #a33f68;
+}
+
+.countdown-subtitle {
+  margin: 10px 0 18px;
+  font-size: 13px;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 430px;
+  margin: auto;
+}
+
+.time-box {
+  padding: 15px 5px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ffe4ee, #f4dfff);
+  border: 1px solid white;
+}
+
+.time-box span {
+  display: block;
+  font-size: 30px;
+  font-weight: bold;
+  color: #c84f80;
+  font-family: Georgia, serif;
+}
+
+.time-box small {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #904761;
+}
+
+#countdownMessage {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #c84f80;
+  font-weight: bold;
+}
+
+@media(max-width: 400px) {
+  .countdown { gap: 6px; }
+  .time-box span { font-size: 24px; }
+  .countdown-box h2 { font-size: 19px; }
+}
+
+
+/* COUNTDOWN GATE / LOCK SCREEN */
+body.locked {
+  overflow: hidden;
+}
+
+body.locked .music-btn {
+  display: none;
+}
+
+.countdown-gate-box {
+  max-width: 700px;
+}
+
+.countdown-gate-box .landing-icon {
+  margin-bottom: 10px;
+}
+
+.countdown-gate-box .countdown-box {
+  max-width: 560px;
+  margin: 25px auto 18px;
+}
+
+.locked-note {
+  margin-top: 18px;
+  color: #a34465;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+@media (max-width: 400px) {
+  .countdown-gate-box .countdown-box {
+    padding: 18px 10px;
+  }
+
+  .countdown-gate-box .countdown-subtitle {
+    line-height: 1.6;
+  }
+}
